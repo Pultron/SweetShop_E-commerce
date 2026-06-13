@@ -1,0 +1,39 @@
+<section class="page">
+  <h1 class="section-title">Pedidos</h1>
+
+  @if (loading()) {
+    <div class="card empty-state">Cargando pedidos...</div>
+  } @else if (orders().length === 0) {
+    <div class="card empty-state">Todavia no hay pedidos registrados.</div>
+  } @else {
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders(); track order.id) {
+            <tr>
+              <td>#{{ order.id }}</td>
+              <td>
+                <strong>{{ order.customer_name }}</strong>
+                <span>{{ order.customer_phone }}</span>
+              </td>
+              <td>{{ order.order_date | date:'short' }}</td>
+              <td>{{ order.total | currency:'MXN':'symbol-narrow' }}</td>
+              <td>
+                <span class="status-paid">{{ order.status || 'Pagado' }}</span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

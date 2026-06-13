@@ -1,0 +1,63 @@
+<div class="site-shell">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" routerLink="/">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">
+          <strong>SweetShop</strong>
+          <small>Pasteleria</small>
+        </span>
+      </a>
+
+      <div class="menu">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        <a routerLink="/catalog" routerLinkActive="active">Catalogo</a>
+        <a routerLink="/favorites" routerLinkActive="active">Favoritos</a>
+        <a routerLink="/orders" routerLinkActive="active">Pedidos</a>
+        <a href="#about">About</a>
+        @if (authService.currentUser(); as user) {
+          <div class="user-menu">
+            <button class="icon-link user-trigger" type="button" aria-label="Usuario">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </button>
+            <div class="user-dropdown">
+              <strong>{{ user.nombre }}</strong>
+              <span>{{ user.email }}</span>
+              <button type="button" (click)="logout()">Cerrar sesion</button>
+            </div>
+          </div>
+        } @else {
+          <a class="icon-link" routerLink="/login" aria-label="Usuario">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        }
+        <a class="icon-link cart-link" routerLink="/cart" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"></circle>
+            <circle cx="19" cy="21" r="1"></circle>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h8.9a2 2 0 0 0 1.96-1.57l1.35-6.43H5.12"></path>
+          </svg>
+          @if (cart.totalItems() > 0) {
+            <span class="cart-badge">{{ cart.totalItems() }}</span>
+          }
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+@if (notify.message()) {
+  <div class="toast" [ngClass]="notify.type()">
+    {{ notify.message() }}
+  </div>
+}

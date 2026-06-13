@@ -1,0 +1,256 @@
+.home-hero {
+  min-height: 555px;
+  margin: 0 7px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 26px;
+  background: #fdeee8;
+  color: var(--color-brown);
+}
+
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url('/assets/images/Cheesecake_Fresa.jpg') center right / cover no-repeat;
+  transform: scaleX(-1);
+}
+
+.home-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(255, 244, 238, 0.98) 0%, rgba(255, 244, 238, 0.88) 34%, rgba(255, 244, 238, 0.2) 68%);
+}
+
+.hero-content {
+  width: min(760px, 58%);
+  position: relative;
+  z-index: 2;
+  padding: 76px 0 86px 166px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 5vw, 5.15rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.hero-copy {
+  margin: 18px 0 30px;
+  color: #5d5250;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.hero-actions a {
+  min-width: 166px;
+}
+
+.hero-actions .btn-primary {
+  min-height: 52px;
+  padding-inline: 26px;
+  border-radius: 8px;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.55);
+  font-weight: 800;
+}
+
+.benefits {
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(255, 250, 247, 0.82);
+}
+
+.benefits article {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 18px 28px;
+}
+
+.benefits article + article {
+  border-left: 1px solid rgba(240, 216, 207, 0.85);
+}
+
+.benefit-icon {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(239, 143, 172, 0.12);
+  color: var(--color-primary);
+}
+
+.benefit-icon svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.benefits h2,
+.home-footer h2 {
+  margin: 0;
+  color: var(--color-brown);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+}
+
+.benefits p {
+  margin: 5px 0 0;
+  color: #5d5250;
+}
+
+.home-footer {
+  padding: 32px 90px 22px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.25fr 1.2fr;
+  gap: 72px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-footer section {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-brown);
+}
+
+.footer-brand span {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 800;
+}
+
+.footer-brand strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.65rem;
+}
+
+.home-footer p,
+.home-footer a {
+  margin: 0;
+  color: #5d5250;
+  line-height: 1.45;
+}
+
+.brand-column > p {
+  max-width: 260px;
+}
+
+.social-links {
+  display: flex;
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.social-links a {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copyright {
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 800px) {
+  .home-hero {
+    min-height: 620px;
+  }
+
+  .home-hero::before {
+    background: url('/assets/images/Cheesecake_Fresa.jpg') center / cover no-repeat;
+  }
+
+  .home-hero::after {
+    background: linear-gradient(180deg, rgba(255, 244, 238, 0.98), rgba(255, 244, 238, 0.72));
+  }
+
+  .hero-content {
+    width: 100%;
+    padding: 44px 24px;
+  }
+
+  .benefits,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits article + article {
+    border-left: 0;
+    border-top: 1px solid rgba(240, 216, 207, 0.85);
+  }
+
+  .home-footer {
+    padding: 30px 24px 20px;
+  }
+
+  .footer-grid {
+    gap: 28px;
+  }
+}

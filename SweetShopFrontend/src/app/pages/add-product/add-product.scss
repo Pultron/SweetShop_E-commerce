@@ -1,0 +1,64 @@
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--color-primary-dark);
+  font-weight: 800;
+}
+
+.product-form {
+  padding: 24px;
+  margin-bottom: 34px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.list-title {
+  margin: 0 0 18px;
+  color: var(--color-brown);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.admin-card {
+  overflow: hidden;
+  display: grid;
+}
+
+.admin-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.admin-card div:not(.card-actions) {
+  padding: 16px 16px 0;
+}
+
+.admin-card span {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.admin-card h3 {
+  margin: 8px 0;
+  color: var(--color-brown);
+}
+
+.admin-card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+}

@@ -1,0 +1,42 @@
+<section class="page">
+  <div class="catalog-header">
+    <div>
+      <p class="eyebrow">Favoritos</p>
+      <h1 class="section-title">Tus postres favoritos</h1>
+    </div>
+  </div>
+
+  @if (favoritesService.favorites().length === 0) {
+    <div class="card empty-state">
+      <p>No tienes productos favoritos todavia.</p>
+      <a class="btn-primary" routerLink="/catalog">Ver catalogo</a>
+    </div>
+  } @else {
+    <div class="product-grid">
+      @for (product of favoritesService.favorites(); track product.id) {
+        <article class="card product-card">
+          <div class="image-wrap">
+            <img [src]="product.image_url" [alt]="product.name">
+            <button class="heart-button active" type="button" (click)="remove(product)" aria-label="Quitar de favoritos">
+              ♥
+            </button>
+          </div>
+          <div class="product-content">
+            <div class="product-top">
+              <span>{{ product.category_name }}</span>
+              <strong>{{ product.price | currency:'MXN':'symbol-narrow' }}</strong>
+            </div>
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.description }}</p>
+            <div class="product-footer">
+              <small>Stock: {{ product.stock }}</small>
+              <button class="btn-primary" type="button" (click)="addToCart(product)">
+                Agregar al carrito
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

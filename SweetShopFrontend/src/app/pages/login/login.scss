@@ -1,0 +1,157 @@
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(360px, 1.1fr);
+  gap: 32px;
+  padding: 8px 44px 48px;
+}
+
+.login-visual {
+  min-height: 680px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(80, 45, 36, 0.18), rgba(80, 45, 36, 0.58)),
+    url('/assets/images/Cheesecake_Fresa.jpg') center / cover no-repeat;
+  box-shadow: var(--shadow-soft);
+}
+
+.visual-copy {
+  position: absolute;
+  inset: auto 34px 36px;
+  color: white;
+}
+
+.logo-pill {
+  width: 52px;
+  height: 52px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-size: 1.6rem;
+  font-weight: 800;
+  box-shadow: 0 12px 26px rgba(239, 143, 172, 0.35);
+}
+
+.eyebrow,
+.form-kicker {
+  margin: 18px 0 8px;
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+.visual-copy .eyebrow {
+  color: #ffdce6;
+}
+
+.visual-copy h1 {
+  max-width: 420px;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.3rem, 4vw, 4rem);
+  line-height: 1;
+}
+
+.visual-copy p:last-child {
+  max-width: 400px;
+  margin: 16px 0 0;
+  line-height: 1.55;
+}
+
+.auth-panel {
+  display: grid;
+  align-content: center;
+}
+
+.auth-card {
+  width: min(430px, 100%);
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.brand-title {
+  display: block;
+  margin-bottom: 92px;
+  color: var(--color-brown);
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.auth-card h2 {
+  margin: 0 0 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-brown);
+  font-size: 2.15rem;
+  font-weight: 900;
+}
+
+.auth-helper {
+  margin: 0 0 30px;
+  color: #7a6e6a;
+  line-height: 1.45;
+}
+
+form {
+  display: grid;
+  gap: 24px;
+}
+
+.field input {
+  min-height: 54px;
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid #d7ccc7;
+  border-radius: 0;
+  background: transparent;
+}
+
+.field input:focus {
+  border-bottom-color: var(--color-primary);
+}
+
+button {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.auth-card .btn-primary {
+  margin-top: 10px;
+  min-height: 58px;
+  border-radius: 8px;
+}
+
+.register-link {
+  min-height: 54px;
+  margin-top: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: white;
+  color: var(--color-brown);
+  font-weight: 900;
+}
+
+.register-link:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    padding: 8px 22px 34px;
+  }
+
+  .login-visual {
+    min-height: 360px;
+  }
+
+  .brand-title {
+    margin-bottom: 34px;
+  }
+}

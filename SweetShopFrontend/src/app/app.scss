@@ -1,0 +1,252 @@
+.site-shell {
+  width: min(1860px, calc(100vw - 80px));
+  min-height: calc(100vh - 48px);
+  margin: 24px auto;
+  overflow: hidden;
+  background: rgba(255, 253, 250, 0.94);
+  border: 1px solid rgba(240, 216, 207, 0.78);
+  border-radius: 30px;
+  box-shadow: 0 22px 70px rgba(123, 81, 66, 0.16);
+}
+
+.navbar {
+  z-index: 20;
+  background: transparent;
+}
+
+.nav-inner {
+  min-height: 112px;
+  padding: 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-brown);
+}
+
+.logo-mark {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+.logo-text {
+  display: grid;
+  gap: 2px;
+}
+
+.logo-text strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.logo-text small {
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 34px;
+}
+
+.menu a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  color: var(--color-brown);
+  background: transparent;
+  font-weight: 700;
+}
+
+.menu a.active,
+.menu a:hover {
+  color: var(--color-primary);
+}
+
+.menu a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  background: var(--color-primary);
+}
+
+.icon-link {
+  width: 34px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.icon-link svg,
+.user-trigger svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.1;
+}
+
+.user-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.user-trigger {
+  border: 0;
+  padding: 0;
+  color: var(--color-brown);
+  background: transparent;
+  cursor: pointer;
+}
+
+.user-menu:hover .user-trigger,
+.user-menu:focus-within .user-trigger {
+  color: var(--color-primary);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  width: 240px;
+  padding: 14px;
+  display: none;
+  gap: 8px;
+  border: 1px solid rgba(240, 216, 207, 0.9);
+  border-radius: 8px;
+  background: #fffdfa;
+  box-shadow: var(--shadow-soft);
+}
+
+.user-menu:hover .user-dropdown,
+.user-menu:focus-within .user-dropdown {
+  display: grid;
+}
+
+.user-dropdown strong,
+.user-dropdown span {
+  overflow-wrap: anywhere;
+}
+
+.user-dropdown strong {
+  color: var(--color-brown);
+  font-size: 0.98rem;
+}
+
+.user-dropdown span {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.user-dropdown button {
+  min-height: 38px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.user-dropdown button:hover {
+  filter: brightness(0.95);
+}
+
+.cart-link {
+  margin-left: -18px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: 4px;
+  right: -7px;
+  min-width: 21px;
+  height: 21px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.toast {
+  position: fixed;
+  top: 24px;
+  right: 50%;
+  transform: translateX(50%);
+  z-index: 50;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 14px 18px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+  color: white;
+  font-weight: 700;
+}
+
+.toast.success {
+  background: #3a9b71;
+}
+
+.toast.error {
+  background: #bd4f45;
+}
+
+.toast.info {
+  background: var(--color-brown);
+}
+
+.toast.welcome {
+  background: var(--color-primary);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .site-shell {
+    width: min(100vw - 24px, 1860px);
+    margin: 12px auto;
+    border-radius: 22px;
+  }
+
+  .nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .menu {
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .cart-link {
+    margin-left: 0;
+  }
+}

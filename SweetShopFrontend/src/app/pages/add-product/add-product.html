@@ -1,0 +1,76 @@
+<section class="page admin-page">
+  <div>
+    <p class="eyebrow">Administracion basica</p>
+    <h1 class="section-title">{{ editingId() ? 'Editar producto' : 'Agregar producto' }}</h1>
+  </div>
+
+  <form class="card product-form" (ngSubmit)="save()">
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">Nombre</label>
+        <input id="name" name="name" [(ngModel)]="form.name" required>
+      </div>
+
+      <div class="field">
+        <label for="category">Categoria</label>
+        <select id="category" name="category_id" [(ngModel)]="form.category_id">
+          @for (category of categories; track category.id) {
+            <option [ngValue]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">Precio</label>
+        <input id="price" name="price" type="number" min="1" [(ngModel)]="form.price" required>
+      </div>
+
+      <div class="field">
+        <label for="stock">Stock</label>
+        <input id="stock" name="stock" type="number" min="0" [(ngModel)]="form.stock" required>
+      </div>
+
+      <div class="field full">
+        <label for="image">Imagen URL</label>
+        <input id="image" name="image_url" [(ngModel)]="form.image_url" required>
+      </div>
+
+      <div class="field full">
+        <label for="description">Descripcion</label>
+        <textarea id="description" name="description" [(ngModel)]="form.description" required></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-primary" type="submit">
+        {{ editingId() ? 'Guardar cambios' : 'Agregar producto' }}
+      </button>
+      @if (editingId()) {
+        <button class="btn-secondary" type="button" (click)="resetForm()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <h2 class="list-title">Productos registrados</h2>
+
+  @if (loading()) {
+    <div class="card empty-state">Cargando productos...</div>
+  } @else {
+    <div class="admin-grid">
+      @for (product of products(); track product.id) {
+        <article class="card admin-card">
+          <img [src]="product.image_url" [alt]="product.name">
+          <div>
+            <span>{{ product.category_name }}</span>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.price | currency:'MXN':'symbol-narrow' }} - Stock {{ product.stock }}</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn-secondary" type="button" (click)="edit(product)">Editar</button>
+            <button class="btn-danger" type="button" (click)="remove(product)">Eliminar</button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

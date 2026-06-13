@@ -1,0 +1,50 @@
+<section class="page">
+  <h1 class="section-title">Carrito</h1>
+
+  @if (cart.items().length === 0) {
+    <div class="card empty-state">
+      <p>Tu carrito esta vacio.</p>
+      <a class="btn-primary" routerLink="/catalog">Ver catalogo</a>
+    </div>
+  } @else {
+    <div class="cart-layout">
+      <div class="cart-list">
+        @for (item of cart.items(); track item.product.id) {
+          <article class="card cart-item">
+            <img [src]="item.product.image_url" [alt]="item.product.name">
+            <div class="item-info">
+              <h2>{{ item.product.name }}</h2>
+              <p>{{ item.product.price | currency:'MXN':'symbol-narrow' }} por pieza</p>
+              <small>Stock disponible: {{ item.product.stock }}</small>
+            </div>
+            <label class="quantity-field">
+              Cantidad
+              <input
+                type="number"
+                min="1"
+                [max]="item.product.stock"
+                [ngModel]="item.quantity"
+                (ngModelChange)="updateQuantity(item.product.id, $event)"
+              >
+            </label>
+            <strong>{{ item.product.price * item.quantity | currency:'MXN':'symbol-narrow' }}</strong>
+            <button class="btn-danger" type="button" (click)="remove(item.product.id)">Quitar</button>
+          </article>
+        }
+      </div>
+
+      <aside class="card summary">
+        <h2>Resumen</h2>
+        <div>
+          <span>Productos</span>
+          <strong>{{ cart.totalItems() }}</strong>
+        </div>
+        <div>
+          <span>Total</span>
+          <strong>{{ cart.total() | currency:'MXN':'symbol-narrow' }}</strong>
+        </div>
+        <a class="btn-primary" routerLink="/checkout">Realizar pedido</a>
+      </aside>
+    </div>
+  }
+</section>

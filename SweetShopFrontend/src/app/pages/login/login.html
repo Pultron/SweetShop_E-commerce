@@ -1,0 +1,60 @@
+<section class="login-page">
+  <aside class="login-visual">
+    <div class="visual-copy">
+      <span class="logo-pill">S</span>
+      <p class="eyebrow">SweetShop Pasteleria</p>
+      <h1>Bienvenido a tu espacio dulce</h1>
+      <p>Inicia sesion o crea una cuenta para comprar tus postres favoritos.</p>
+    </div>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      @if (authMode === 'login') {
+        <strong class="brand-title">SweetShop</strong>
+        <h2>Iniciar sesion</h2>
+        <p class="auth-helper">
+          Ingresa con tu cuenta para continuar.
+        </p>
+        <form (ngSubmit)="login()">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="login-email" type="email" [(ngModel)]="loginForm.email" placeholder="correo@ejemplo.com" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="login-password" type="password" [(ngModel)]="loginForm.password" placeholder="Tu password" required>
+          </div>
+          <button class="btn-primary" type="submit">Entrar</button>
+        </form>
+        <button class="register-link" type="button" (click)="authMode = 'register'">
+          Registrarse
+        </button>
+      } @else {
+        <strong class="brand-title">SweetShop</strong>
+        <h2>Crear cuenta</h2>
+        <p class="auth-helper">
+          Completa tus datos para registrarte.
+        </p>
+        <form (ngSubmit)="register()">
+          <div class="field">
+            <label for="register-name">Nombre</label>
+            <input id="register-name" name="register-name" [(ngModel)]="registerForm.nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input id="register-email" name="register-email" type="email" [(ngModel)]="registerForm.email" placeholder="correo@ejemplo.com" required>
+          </div>
+          <div class="field">
+            <label for="register-password">Password</label>
+            <input id="register-password" name="register-password" type="password" [(ngModel)]="registerForm.password" placeholder="Crea un password" required>
+          </div>
+          <button class="btn-primary" type="submit">Registrarse</button>
+        </form>
+        <button class="register-link" type="button" (click)="authMode = 'login'">
+          Ya tengo cuenta
+        </button>
+      }
+    </div>
+  </div>
+</section>
